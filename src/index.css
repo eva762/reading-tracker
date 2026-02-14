@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #0B0B0C;
+  --surface: #141416;
+  --maroon: #7A1F2A;
+  --maroon-light: #A83240;
+  --text-main: #F2F2F3;
+  --text-muted: #A0A0A3;
+  --border: #2A2A2D;
+}
+
+@theme {
+  /* Custom Theme Mapping */
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-brand: var(--maroon);
+  --color-brand-light: var(--maroon-light);
+  --color-border-subtle: var(--border);
+  
+  /* Typography */
+  --color-main: var(--text-main);
+  --color-muted: var(--text-muted);
+
+  /* Animations */
+  --animate-fade-in: fadeIn 0.2s ease-out;
+  --animate-slide-up: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+/* Base resets or global styles */
+@layer base {
+  body {
+    @apply bg-bg text-main antialiased;
+  }
+}
