@@ -5,6 +5,7 @@ import AddBookModal from "./components/AddBookModal";
 import BookDetail from "./components/BookDetail";
 import StatsPanel from "./components/StatsPanel";
 import TagDropdown from "./components/TagsDropDown";
+import { Analytics } from "@vercel/analytics/react";
 
 export default function App() {
   const { books, streak } = useBooks();
@@ -227,6 +228,8 @@ export default function App() {
       {isAddOpen && (
         <AddBookModal onClose={() => setIsAddOpen(false)} />
       )}
+      
+      <Analytics />
     </div>
   );
 }
